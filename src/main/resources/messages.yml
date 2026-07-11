@@ -1,0 +1,8 @@
+# MiniMessage-formatted messages. Placeholders use <tag> syntax.
+# The prefix is prepended to every plugin message. Leave empty for no prefix.
+prefix: ""
+
+no-permission: "<red>You don't have permission to do that.</red>"
+players-only: "<red>Only players can use this command.</red>"
+player-not-found: "<red>Player not found.</red>"
+on-cooldown: "<red>Please wait <white><time></white> before doing that again.</red>"

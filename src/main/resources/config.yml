@@ -1,0 +1,122 @@
+# ============================================================================
+#  AzoxUtils configuration
+# ============================================================================
+
+# Storage backend: "yaml" (default, human-editable files in /data) or "sqlite"
+# (single data.db). MySQL is planned for a future version behind the same API.
+storage: yaml
+
+# If true, AzoxUtils' versions of /gamemode, /time, /ban, /enchant, /kick etc.
+# take precedence over vanilla for consistent messaging. The vanilla commands
+# remain reachable via the "minecraft:" namespace.
+override-vanilla-commands: true
+
+# ---------------------------------------------------------------------------
+# UI rendering mode per module: dialog | chest | chat
+# "dialog" uses the modern Paper Dialog popups (default). Simple state-change
+# feedback (e.g. "Set gamemode to Creative") is always sent as chat regardless.
+# ---------------------------------------------------------------------------
+ui:
+  default: dialog
+  homes: dialog
+  warps: dialog
+  kits: dialog
+  player: dialog
+  teleport: dialog
+  settings: dialog
+  # Direct messages are always plain chat; this key is accepted but unused.
+  dm: chat
+
+# ---------------------------------------------------------------------------
+# Teleport warmup behaviour (applies to warps, homes, rtp, accepted requests)
+# ---------------------------------------------------------------------------
+teleport:
+  cancel-on-move: true
+  cancel-on-damage: true
+  # Warmup seconds before teleport completes. azox.tp.instant bypasses.
+  warmup-seconds: 3
+  # tpa/tpahere request expiry in seconds.
+  request-expiry-seconds: 60
+  # /tpahere: when true, the target is sent to where the requester WAS when they
+  # ran the command; when false (default) to the requester's live location.
+  # Players may override this for themselves via /settings.
+  strict-tpahere: false
+
+# ---------------------------------------------------------------------------
+# Random teleport (/rtp). Per-world overrides under "worlds:".
+# ---------------------------------------------------------------------------
+rtp:
+  default:
+    min-radius: 500
+    max-radius: 5000
+    cooldown-seconds: 120
+    max-attempts: 32
+  blacklisted-worlds:
+    - world_the_end
+  blacklisted-biomes:
+    - minecraft:ocean
+    - minecraft:deep_ocean
+  worlds:
+    world_nether:
+      min-radius: 200
+      max-radius: 2000
+      cooldown-seconds: 120
+      max-attempts: 48
+
+# ---------------------------------------------------------------------------
+# Homes: permission-tier limits azox.homes.<n>; azox.homes.unlimited bypasses.
+# ---------------------------------------------------------------------------
+homes:
+  default-limit: 1
+  cooldown-seconds: 5
+  # Coordinate rounding applied when a home is set/relocated:
+  #   none  -> store full precision (default)
+  #   <int> -> round X/Y/Z to that many decimal places (e.g. 2 -> -18.98)
+  #   half  -> snap X/Y/Z to the nearest 0.5 ("center homes")
+  coordinate-rounding: none
+
+warps:
+  cooldown-seconds: 5
+
+# ---------------------------------------------------------------------------
+# Flight (/fly). If persist is true, flight state is restored on join and
+# re-applied after gamemode changes so it isn't silently disabled.
+# ---------------------------------------------------------------------------
+fly:
+  persist: true
+
+# ---------------------------------------------------------------------------
+# Direct messages (/msg, /tell, /w, /r). Formats are MiniMessage; <target> is
+# the other player and <message> the body.
+# ---------------------------------------------------------------------------
+dm:
+  to-format: "<gray>[<white>You</white> <dark_gray>-></dark_gray> <aqua><target></aqua>]</gray> <white><message></white>"
+  from-format: "<gray>[<aqua><target></aqua> <dark_gray>-></dark_gray> <white>You</white>]</gray> <white><message></white>"
+  # Default reply target for /r: "received" (last player who messaged you) or
+  # "sent" (last player you messaged). Overridable per-player via /settings.
+  default-reply-target: received
+
+# ---------------------------------------------------------------------------
+# Kits: metadata is stored via the storage backend and editable in-game; this
+# section only holds global defaults.
+# ---------------------------------------------------------------------------
+kits:
+  default-cooldown-seconds: 3600
+
+# ---------------------------------------------------------------------------
+# Detailed per-player logging (playerdata/<uuid>/data.yml).
+# Each toggle controls whether the corresponding event type is recorded.
+# ---------------------------------------------------------------------------
+logging:
+  log-logins: true
+  log-commands: true
+  log-creative-items: true
+  log-gamemodes: true
+
+# Shown by /rules (as a Dialog notice, or chat when ui is not dialog).
+rules:
+  - "<gold>Server Rules</gold>"
+  - "<white>1. Be respectful.</white>"
+  - "<white>2. No griefing or stealing.</white>"
+  - "<white>3. No cheating or exploits.</white>"
+  - "<white>4. Have fun!</white>"
