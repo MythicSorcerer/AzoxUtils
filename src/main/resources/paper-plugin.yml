@@ -1,0 +1,9 @@
+name: AzoxUtils
+version: 1.0.0
+main: com.azox.utils.AzoxPlugin
+api-version: '1.21'
+description: All-in-one utility plugin — warps, homes, teleport, workstations, admin, player tools, kits, game controls.
+authors:
+  - Azox
+# Commands are registered at runtime via the Paper COMMANDS lifecycle event (Brigadier),
+# so no 'commands:' block is required here.
